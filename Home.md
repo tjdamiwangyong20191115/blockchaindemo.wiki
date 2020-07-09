@@ -18,8 +18,11 @@
 
 ## 一、术语说明
 账户号：account
+
 私钥：secretkey
+
 以上信息，通过申请，系统会分配开发者。
+
 ## 二、创建存证Json信息
 请求URL：http://ip:port/apigateway/blockchain-generic/TraceabilityController/saveData
 请求方式：POST
@@ -90,6 +93,7 @@ evidencedata中json数据格式，举例如下：
 
 其中 filesize原始文件大小,filehash：文件hash ,fileurl，文件的上传地址,其余信息可自定义
 ### 2.2输出参数说明
+
 成功：
 
 {
@@ -181,15 +185,20 @@ evidencedata中json数据格式，举例如下：
 请求方式：POST
 ### 3.1输入参数说明
 
-参数	类型	是否必须	描述
-account	字符串	是	账户号
-evidencedata	字符串	是	Json数据，大小<10K
-sign	字符串	是	MD5(secretkey)32位小写
+参数		类型		是否必须		描述
+
+account		字符串		是		账户号
+
+evidencedata		字符串		是		Json数据，大小<10K
+
+sign		字符串		是		MD5(secretkey)32位小写
+
 
 其中evidencedata报文例如下:
 {"fileurl":"文件http路径"}
 
 请求案例：
+
 {
 
 	"account": "",
@@ -272,6 +281,7 @@ sign	字符串	是	MD5(secretkey)32位小写
 请求方式：POST
 ### 4.1输入参数说明
  参数		类型		是否必须		描述
+
 idhash		字符串		是		唯一链标识
 请求实例：
 
@@ -282,7 +292,9 @@ idhash		字符串		是		唯一链标识
 }
 
 ### 4.2输出参数说明
+
 成功：
+
 {
 
   "code": 0,
@@ -306,6 +318,7 @@ idhash		字符串		是		唯一链标识
 }
 
 返回证据相关的参数(work_json)以及唯一链标识(work_hash)；
+
 失败：
 {
 
@@ -378,6 +391,7 @@ idhash		字符串		是		唯一链标识
 
 ## 五、本地文件计算HASH
 Java版算法库，定义如下：
+
 支持“MD5”
 开发人员可以在网上自行下载jar包org.apache.shiro.crypto.hash.Md5Hash;
 对私钥加密：
