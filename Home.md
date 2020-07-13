@@ -413,19 +413,36 @@ sign		字符串		是		MD5(secretkey)32位小写
 
 
 evidencedata中json数据格式，举例如下：
+
 {
+
 "from" : "userA",
+
 "fromid" : "110110200011220101",
+
 .......
+
 }
+
 请求事例：
+
 {
+
 	"account": "15028597035",
+
 	"evidencedata":
-{"fileu1213rl123":"http://tcloud.tjdami.com:32223/uploadfile/1593662333733.png",
-"key1":"6666666","key2":"lajfllkjksadjfk"},
+
+	{
+
+		"fileu1213rl123":"http://tcloud.tjdami.com:32223/uploadfile/1593662333733.png",
+
+		"key1":"6666666","key2":"lajfllkjksadjfk"
+	},
+
 	"idhash": "RVPKXBLXULERLV1A",
+
 	"sign": "a63e9a18cb2020324033750bbd97fe49"
+
 }
 
 ## 六、查询溯源Json信息
@@ -447,27 +464,49 @@ idhash		字符串		是		唯一链标识
 ### 6.2输出参数说明
 
 成功：
+
 {
+
   "code": 0,
+
   "message": "成功",
+
   "value": [
+
     {
+
       "work_hash": "RVPKXBLXULERLV1A",
+
       "work_json": {
+
         "key1": "6666666",
+
         "fileu1213rl123": "http://tcloud.tjdami.com:32223/uploadfile/1593662333733.png"
+
       }
+
     },
+
     {
+
       "work_hash": "RVPKXBLXULERLV1A",
+
       "work_json": {
+
         "key1": "6666666",
+
         "fileu1213rl123": "http://tcloud.tjdami.com:32223/uploadfile/1593662333733.png",
+
         "key2": "lajfllkjksadjfk"
+
       }
+
     }
+
   ]
+
 }
+
 
 返回证据相关的参数(work_json)以及唯一链标识(work_hash)；
 
