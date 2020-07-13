@@ -22,6 +22,7 @@
 ### 七、 本地文件计算HASH	
 ### 八、 错误码定义	
 
+
 ## 一、术语说明
 账户号：account
 
@@ -395,7 +396,141 @@ idhash		字符串		是		唯一链标识
 
 }
 
-## 五、本地文件计算HASH
+## 五、创建溯源Json信息
+
+请求URL：http://ip:port/apigateway/blockchain-generic/sourceController/saveData
+请求方式：POST
+
+### 5.1输入参数说明
+参数		类型		是否必须		描述
+account		字符串		是		账户号
+
+evidencedata		字符串		是		Json数据，大小<10K
+
+idhash		字符串		否		溯源码（首次上传不需要传）
+
+sign		字符串		是		MD5(secretkey)32位小写
+
+
+evidencedata中json数据格式，举例如下：
+{
+"from" : "userA",
+"fromid" : "110110200011220101",
+.......
+}
+请求事例：
+{
+	"account": "15028597035",
+	"evidencedata":
+{"fileu1213rl123":"http://tcloud.tjdami.com:32223/uploadfile/1593662333733.png",
+"key1":"6666666","key2":"lajfllkjksadjfk"},
+	"idhash": "RVPKXBLXULERLV1A",
+	"sign": "a63e9a18cb2020324033750bbd97fe49"
+}
+
+## 六、查询溯源Json信息
+
+请求URL：http://ip:port/apigateway/blockchain-generic/sourceController/findData
+请求方式：POST
+
+### 6.1输入参数说明
+ 参数		类型		是否必须		描述
+
+idhash		字符串		是		唯一链标识
+
+请求实例：
+{
+		"idhash": "JH001L2RR2J6XBD2"
+
+}
+
+### 6.2输出参数说明
+
+成功：
+{
+  "code": 0,
+  "message": "成功",
+  "value": [
+    {
+      "work_hash": "RVPKXBLXULERLV1A",
+      "work_json": {
+        "key1": "6666666",
+        "fileu1213rl123": "http://tcloud.tjdami.com:32223/uploadfile/1593662333733.png"
+      }
+    },
+    {
+      "work_hash": "RVPKXBLXULERLV1A",
+      "work_json": {
+        "key1": "6666666",
+        "fileu1213rl123": "http://tcloud.tjdami.com:32223/uploadfile/1593662333733.png",
+        "key2": "lajfllkjksadjfk"
+      }
+    }
+  ]
+}
+
+返回证据相关的参数(work_json)以及唯一链标识(work_hash)；
+
+失败：
+{
+
+"code": 10034,
+
+"msg":"请求参数为空",
+
+"data":null
+
+}
+
+或
+
+{
+
+"code": 10035,
+
+"msg":"认证错误，appKey不存在",
+
+"data":null
+
+}
+
+或
+
+{
+
+"code": 10036,
+
+"msg":"认证错误，验证客户端签名失败",
+
+"data":null
+
+}
+
+或
+
+{
+
+"code": 10037,
+
+"msg":"没有查询到该证据",
+
+"value":null
+
+}
+
+或
+
+{
+
+"code": -1,
+
+"msg": "系统异常",
+
+"value": null
+
+}
+
+## 七、本地文件计算HASH
 Java版算法库，定义如下：
 
 支持“MD5”
@@ -404,7 +539,7 @@ Java版算法库，定义如下：
 String sign= new Md5Hash(“你的私钥”).toString();
 输出HASH值16进制字符串；
 
-## 六、错误码定义
+## 八、错误码定义
 错误码		错误码定义
 
 0		SUCCESS
