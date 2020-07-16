@@ -31,7 +31,7 @@
 以上信息，通过申请，系统会分配开发者。
 
 ## 二、创建存证Json信息
-请求URL：http://ip:port/apigateway/blockchain-generic/TraceabilityController/saveData
+请求URL：http://ip:port/blockchain-generic/TraceabilityController/saveData
 请求方式：POST
 ### 2.1输入参数说明
 参数		类型		是否必须		描述
@@ -189,14 +189,14 @@ evidencedata中json数据格式，举例如下：
 
 ## 三、图片或者视频文件上传
 
-上传文件服务：http://ip:port/apigateway/upload/upload
+上传文件服务：http://ip:port/upload/upload
 
 输入参数：文件二进制流file
 
 返回参数：文件http路径
 
 
-请求URL：http://ip:port/apigateway/blockchain-generic/TraceabilityController/savefile
+请求URL：http://ip:port/blockchain-generic/TraceabilityController/savefile
 请求方式：POST
 ### 3.1输入参数说明
 
@@ -292,7 +292,7 @@ sign		字符串		是		MD5(secretkey)32位小写
 }
 
 ## 四、获取存证信息
-请求URL：http://ip:port/apigateway/blockchain-generic/TraceabilityController/findData
+请求URL：http://ip:port/blockchain-generic/TraceabilityController/findData
 请求方式：POST
 ### 4.1输入参数说明
  参数		类型		是否必须		描述
@@ -406,7 +406,7 @@ idhash		字符串		是		唯一链标识
 
 ## 五、创建溯源Json信息
 
-请求URL：http://ip:port/apigateway/blockchain-generic/sourceController/saveData
+请求URL：http://ip:port/blockchain-generic/sourceController/saveData
 请求方式：POST
 
 ### 5.1输入参数说明
@@ -455,7 +455,7 @@ evidencedata中json数据格式，举例如下：
 
 ## 六、查询溯源Json信息
 
-请求URL：http://ip:port/apigateway/blockchain-generic/sourceController/findData
+请求URL：http://ip:port/blockchain-generic/sourceController/findData
 请求方式：POST
 
 ### 6.1输入参数说明
