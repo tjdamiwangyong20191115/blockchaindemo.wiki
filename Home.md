@@ -188,6 +188,11 @@ evidencedata中json数据格式，举例如下：
 }
 
 ## 三、图片或者视频文件上传
+
+上传文件服务：http://114.116.96.237:19630/upload/upload
+输入参数：文件二进制流file
+返回参数：文件http路径
+
 请求URL：http://ip:port/apigateway /blockchain-generic/TraceabilityController/savefile
 请求方式：POST
 ### 3.1输入参数说明
